@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HaftaTaom — Haftalik kechki ovqat rejasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">🍲</span>
+          <div>
+            <h1>HaftaTaom</h1>
+            <p class="tagline">“Bugun kechki ovqatga nima tayyorlaymiz?” savoliga tayyor javob</p>
+          </div>
+        </div>
+        <div class="status-pill" id="saveStatus" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="saveStatusText">Brauzerda saqlandi</span>
+        </div>
+      </div>
+
+      <div class="summary-bar">
+        <div class="progress-info">
+          <span class="progress-label">Haftalik reja holati:</span>
+          <strong id="plannedCount">0 / 7 kun belgilangan</strong>
+        </div>
+        <div class="summary-actions">
+          <button type="button" class="btn btn-secondary" id="loadSampleBtn">
+            Namuna reja
+          </button>
+          <button type="button" class="btn btn-ghost-danger" id="clearAllBtn">
+            Hammasini tozalash
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <!-- Boshqaruv paneli: kun tanlash va taom kiritish -->
+      <section class="editor-card" aria-labelledby="editorTitle">
+        <div class="editor-header">
+          <h2 id="editorTitle">Kechki taomni belgilash</h2>
+          <p class="editor-hint">
+            Pastdan yoki kartalardan kunni tanlang va kechki ovqat nomini yozing.
+          </p>
+        </div>
+
+        <form id="mealForm" class="meal-form" novalidate>
+          <div class="form-group">
+            <label for="daySelect">Tanlangan kun</label>
+            <select id="daySelect" name="day">
+              <option value="dushanba">Dushanba</option>
+              <option value="seshanba">Seshanba</option>
+              <option value="chorshanba">Chorshanba</option>
+              <option value="payshanba">Payshanba</option>
+              <option value="juma">Juma</option>
+              <option value="shanba">Shanba</option>
+              <option value="yakshanba">Yakshanba</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mealInput">Kechki taom nomi</label>
+            <input
+              type="text"
+              id="mealInput"
+              name="meal"
+              maxlength="60"
+              placeholder="Masalan: Palov"
+              autocomplete="off"
+              required
+            />
+            <p class="input-error" id="inputError" role="alert" hidden></p>
+          </div>
+
+          <div class="quick-picks" aria-label="Tezkor taom misollari">
+            <span class="quick-picks-label">Tezkor misollar:</span>
+            <div class="chips" id="quickChips">
+              <button type="button" class="chip" data-meal="Palov">Palov</button>
+              <button type="button" class="chip" data-meal="Manti">Manti</button>
+              <button type="button" class="chip" data-meal="Sho‘rva">Sho‘rva</button>
+              <button type="button" class="chip" data-meal="Lag‘mon">Lag‘mon</button>
+              <button type="button" class="chip" data-meal="Dimlama">Dimlama</button>
+              <button type="button" class="chip" data-meal="Mastava">Mastava</button>
+              <button type="button" class="chip" data-meal="Qozon kabob">Qozon kabob</button>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="saveMealBtn">
+              Taomni saqlash
+            </button>
+            <button type="button" class="btn btn-danger-outline" id="removeMealBtn" hidden>
+              Olib tashlash
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 7 kunlik haftalik jadval -->
+      <section class="week-section" aria-labelledby="weekTitle">
+        <div class="section-header">
+          <h2 id="weekTitle">Haftalik kechki ovqat jadvali</h2>
+          <p class="section-subtitle">
+            O‘zgartirish uchun istalgan kun kartasini bosing
+          </p>
+        </div>
+
+        <div class="days-grid" id="daysGrid">
+          <!-- Kun kartalari JavaScript orqali yaratiladi -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="storage-note">
+        <strong>Ma’lumot qayerda saqlanadi?</strong>
+        <p>
+          Yozuvlar <code>localStorage</code> orqali shu brauzerda saqlanadi — sahifa yangilanganda ham reja yo‘qolmaydi.
+          Boshqa qurilmada alohida yozuvlar bo‘ladi; brauzer ma’lumotlari tozalansa, reja o‘chishi mumkin.
+        </p>
+      </div>
+      <p class="project-credit">
+        HaftaTaom • Demo Day loyihasi
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
